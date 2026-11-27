@@ -232,7 +232,7 @@ function draw(){stopCam();var s=document.getElementById('sh'),v=cur();
  if(v=='frame'){s.innerHTML=head('Frame')+frameView();return}
  if(v=='lens'){s.innerHTML=head('Lensa')+lensView();return}
  if(v=='sum'){s.innerHTML=head('Ringkasan')+sumView();return}
- if(v=='done'){s.innerHTML=head('Selesai')+'<p class="q">Pesanan terkirim ✓</p><p class="hint">Nomor referensi <b>VX-'+Math.floor(100000+Math.random()*899999)+'</b>. Optometris Vexis akan menghubungi Anda lewat WhatsApp dalam 1×24 jam.</p><div class="box o"><b>Langkah berikutnya:</b><br>1. Verifikasi resep'+(S.path=='rx_no'?' / jadwal cek mata':'')+'<br>2. Link pembayaran (QRIS / VA / PayLater)<br>3. Lensa dibuat di lab mitra (3–5 hari kerja)<br>4. Kacamata dikirim beserta dokumen klaim</div><button class="btn p" onclick="shut()">Selesai</button>';}
+ if(v=='done'){s.innerHTML=head('Selesai')+'<p class="q">Pesanan terkirim ✓</p><p class="hint">Nomor referensi <b>VX-'+Math.floor(100000+Math.random()*899999)+'</b>. Optometris Vexis akan menghubungi Anda lewat WhatsApp dalam 1×24 jam.</p><div class="box o"><b>Langkah berikutnya:</b><br>1. Verifikasi resep'+(S.path=='rx_no'?' / jadwal cek mata':'')+'<br>2. Link pembayaran (QRIS / VA / PayLater)<br>3. Lensa dibuat di lab mitra (3–5 hari kerja)<br>4. Kacamata dikirim ke alamat Anda (ongkir ditanggung pembeli)</div><button class="btn p" onclick="shut()">Selesai</button>';}
 }
 /* ---------- resep sudah ada ---------- */
 var SPH=[];for(var i=-10;i<=6.001;i+=0.25)SPH.push((i>0?'+':'')+i.toFixed(2));
