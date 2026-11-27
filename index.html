@@ -452,5 +452,5 @@ function vxSend(jenis,extra){if(!VX_API)return;var L=S.lead||{},f=S.frame?FR.fil
   jenis_lensa:S.L?S.L.type:'',material:S.L?S.L.mat:'',warna:S.L?S.L.tint:'',coating:S.L?Object.keys(S.L.coat).filter(function(k){return S.L.coat[k]}).join(','):'',
   dipertipis:S.L&&(S.L.mat=='hi'||S.L.mat=='uhi')?'ya':'tidak',total:S.L?total():'',rx:{odS:r.odS,odC:r.odC,odA:r.odA,osS:r.osS,osC:r.osC,osA:r.osA,pd:r.pd,file:r.file,est:r.est}};
  for(var k in (extra||{}))d[k]=extra[k];
- try{fetch(VX_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(function(){})}catch(e){}}
+ var body=JSON.stringify(d),sent=false;try{if(navigator.sendBeacon)sent=navigator.sendBeacon(VX_API,new Blob([body],{type:'text/plain;charset=utf-8'}))}catch(e){}if(!sent){try{fetch(VX_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).catch(function(){})}catch(e){}}try{console.log('[Vexis] lead dikirim ('+(sent?'beacon':'fetch')+'):',jenis)}catch(e){}}
 </script></body></html>
